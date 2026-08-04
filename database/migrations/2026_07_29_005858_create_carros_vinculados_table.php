@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('carros_vinculados', function (Blueprint $table) {
             $table->id();
+            $table->integer('veiculo_id');
+            $table->integer('usuario_id');
+            $table->foreignId('veiculo_id')
+                ->constrained('veiculos')
+                ->cascadeOnDelete();
+            $table->foreignId('usuario_id')
+                ->constrained('usuarios')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

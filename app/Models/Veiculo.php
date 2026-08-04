@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Veiculo extends Model
 {
+    protected $table = 'veiculos';
+
     protected $fillable = [
         'placa',
         'ano',
@@ -20,8 +21,10 @@ class Veiculo extends Model
         'km_rodados' => 'integer',
     ];
 
+    
     public function manutencoes(): HasMany
     {
         return $this->hasMany(Manutencao::class);
     }
-}
+
+};

@@ -21,4 +21,9 @@ class Manutencao extends Model
     {
         return $this->belongsTo(Veiculo::class);
     }
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(Usuario::class);
+    }
 }
