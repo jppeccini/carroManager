@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -23,36 +23,30 @@ class Usuario extends Authenticatable
     ];
 
     /**
-     * Indica ao sistema de autenticação que o hash da senha está em "senha".
+     * Informa que o hash da senha está na coluna "senha".
      */
     protected $authPasswordName = 'senha';
 
     /**
-     * O MVP não possui a coluna remember_token nem o recurso "lembrar-me".
+     * O sistema não possui a opção "lembrar-me".
      */
     protected $rememberTokenName = null;
 
     /**
-     * Converte senhas em texto puro para hash antes de persistir no banco.
+     * Converte a senha para hash antes de salvá-la.
      */
     protected function casts(): array
     {
         return [
             'senha' => 'hashed',
-            'deleted_at' => 'datetime',
         ];
     }
 
     /**
-     * Permite acessar os veículos vinculados a este usuário pela tabela pivô.
+     * Um usuário pode possuir vários veículos.
      */
-    public function veiculos(): BelongsToMany
+    public function veiculos(): HasMany
     {
-        return $this->belongsToMany(
-            Veiculo::class,
-            'carros_vinculados',
-            'usuario_id',
-            'veiculo_id',
-        );
+        return $this->hasMany(Veiculo::class);
     }
 }
