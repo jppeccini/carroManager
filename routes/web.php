@@ -1,18 +1,52 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/login', [LoginController::class, 'mostrarFormulario'])
-    ->name('login');
+/*
+|--------------------------------------------------------------------------
+| Página inicial
+|--------------------------------------------------------------------------
+|
+| Se estiver autenticado, vai para usuários.
+| Caso contrário, vai para o login.
+|
+*/
 
-Route::post('/login', [LoginController::class, 'autenticar'])
-    ->name('login.autenticar');
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('usuarios.index')
+        : redirect()->route('login');
+})->name('home');
 
-Route::post('/logout', [LoginController::class, 'sair'])
-    ->middleware('auth')
-    ->name('logout');
+/*
+|--------------------------------------------------------------------------
+| Rotas para visitantes
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'mostrarFormulario'])
+        ->name('login');
+
+    Route::post('/login', [LoginController::class, 'autenticar'])
+        ->name('login.autenticar');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Rotas protegidas
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function () {
+        return redirect()->route('usuarios.index');
+    })->name('dashboard');
+
+    Route::resource('usuarios', UsuarioController::class);
+
+    Route::post('/logout', [LoginController::class, 'sair'])
+        ->name('logout');
+});

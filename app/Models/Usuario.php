@@ -22,19 +22,10 @@ class Usuario extends Authenticatable
         'senha',
     ];
 
-    /**
-     * Informa que o hash da senha está na coluna "senha".
-     */
     protected $authPasswordName = 'senha';
 
-    /**
-     * O sistema não possui a opção "lembrar-me".
-     */
     protected $rememberTokenName = null;
 
-    /**
-     * Converte a senha para hash antes de salvá-la.
-     */
     protected function casts(): array
     {
         return [
@@ -42,9 +33,6 @@ class Usuario extends Authenticatable
         ];
     }
 
-    /**
-     * Um usuário pode possuir vários veículos.
-     */
     public function veiculos(): HasMany
     {
         return $this->hasMany(Veiculo::class);

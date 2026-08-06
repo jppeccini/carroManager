@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\LoginService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class LoginController extends Controller
 {
+    public function __construct(
+        private readonly LoginService $service
+    ) {
+    }
+
     public function mostrarFormulario(): View
     {
         return view('auth.login');
@@ -21,13 +26,10 @@ class LoginController extends Controller
             'senha' => ['required', 'string'],
         ]);
 
-        $autenticou = Auth::attempt([
-            'email' => $dados['email'],
-
-            // O Auth espera a chave "password", mesmo que a
-            // coluna no banco tenha o nome "senha".
-            'password' => $dados['senha'],
-        ]);
+        $autenticou = $this->service->autenticar(
+            $dados['email'],
+            $dados['senha']
+        );
 
         if (! $autenticou) {
             return back()
@@ -37,15 +39,14 @@ class LoginController extends Controller
                 ->onlyInput('email');
         }
 
-        // Gera um novo ID de sessão após o login.
         $request->session()->regenerate();
 
-        return redirect()->intended('/dashboard');
+        return redirect()->intended(route('usuarios.index'));
     }
 
     public function sair(Request $request): RedirectResponse
     {
-        Auth::logout();
+        $this->service->sair();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

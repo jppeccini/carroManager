@@ -1,38 +1,47 @@
-<form method="POST" action="{{ route('login.autenticar') }}">
-    @csrf
+@extends('layouts.app')
 
-    <div>
-        <label for="email">E-mail</label>
+@section('titulo', 'Login')
 
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="{{ old('email') }}"
-            required
-        >
+@section('conteudo')
+    <h1>Entrar</h1>
 
-        @error('email')
-            <p>{{ $message }}</p>
-        @enderror
-    </div>
+    <form method="POST" action="{{ route('login.autenticar') }}">
+        @csrf
 
-    <div>
-        <label for="senha">Senha</label>
+        <div>
+            <label for="email">E-mail</label>
 
-        <input
-            type="password"
-            id="senha"
-            name="senha"
-            required
-        >
+            <input
+                id="email"
+                name="email"
+                type="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+            >
 
-        @error('senha')
-            <p>{{ $message }}</p>
-        @enderror
-    </div>
+            @error('email')
+                <p style="color: red">{{ $message }}</p>
+            @enderror
+        </div>
 
-    <button type="submit">
-        Entrar
-    </button>
-</form>
+        <div>
+            <label for="senha">Senha</label>
+
+            <input
+                id="senha"
+                name="senha"
+                type="password"
+                required
+            >
+
+            @error('senha')
+                <p style="color: red">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit">
+            Entrar
+        </button>
+    </form>
+@endsection
