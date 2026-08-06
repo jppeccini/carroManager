@@ -21,4 +21,4 @@ class LoginService
     {
         Auth::logout();
     }
-}
+} 
